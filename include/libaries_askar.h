@@ -690,6 +690,11 @@ ErrorCode askar_store_rename_profile(StoreHandle handle,
                                      void (*cb)(CallbackId cb_id, ErrorCode err, int8_t renamed),
                                      CallbackId cb_id);
 
+ErrorCode askar_store_set_database_password(StoreHandle handle,
+                                            FfiStr password,
+                                            void (*cb)(CallbackId cb_id, ErrorCode err),
+                                            CallbackId cb_id);
+
 ErrorCode askar_store_set_default_profile(StoreHandle handle,
                                           FfiStr profile,
                                           void (*cb)(CallbackId cb_id, ErrorCode err),

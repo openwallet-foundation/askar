@@ -90,6 +90,10 @@ To leverage AWS RDS Proxy in the Aries Askar project:
 2. Update the application's database connection configuration to point to the RDS Proxy endpoint.
 3. Configure and fine-tune RDS Proxy settings based on your application's requirements and performance metrics.
 
+### Short-lived passwords
+
+With IAM authentication, such as for RDS Proxy, the database password is a token that expires. Askar uses the password from the store URI for every new connection in the pool. Open connections keep working after the token expires, but new ones fail. Call `set_database_password` on the open store with a new token before the old one expires. Askar uses it for new connections, and leaves open connections as they are.
+
 ### Case Study: AWS RDS Proxy Performance Improvement
 
 Refer to [openwallet-foundation/askar#195](https://github.com/openwallet-foundation/askar/issues/195) for in-depth insights and experiences on how AWS RDS Proxy contributed to enhancing database performance within the Aries Askar project. This issue contains valuable information, use cases, and considerations when implementing RDS Proxy.

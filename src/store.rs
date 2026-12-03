@@ -81,6 +81,12 @@ impl Store {
         Ok(self.0.rekey(method, pass_key).await?)
     }
 
+    /// Set the password used to open new database connections.
+    /// Connections that are already open are not affected.
+    pub fn set_database_password(&self, password: &str) -> Result<(), Error> {
+        Ok(self.0.set_database_password(password)?)
+    }
+
     /// Copy to a new store instance using a database URL
     pub async fn copy_to(
         &self,
