@@ -2,6 +2,7 @@ import asyncio
 import gc
 import os
 from typing import AsyncGenerator
+from urllib.parse import urlparse
 from weakref import WeakKeyDictionary
 
 from pytest import mark, raises
@@ -472,6 +473,16 @@ async def test_copy_profile(store: Store):
         entries = await session.fetch_all(TEST_ENTRY["category"])
         assert len(entries) == 1
         assert entries[0].name == TEST_ENTRY["name"]
+
+
+async def test_set_database_password(store: Store):
+    if TEST_STORE_URI.startswith("postgres"):
+        await store.set_database_password(urlparse(TEST_STORE_URI).password)
+        async with store.session() as session:
+            assert await session.count(TEST_ENTRY["category"]) == 0
+    else:
+        with raises(AskarError, match="not supported"):
+            await store.set_database_password("password")
 
 
 async def test_open_connections(store: Store):

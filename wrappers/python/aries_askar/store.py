@@ -481,6 +481,16 @@ class Store:
         """Update the master encryption key of the store."""
         await bindings.store_rekey(self._handle, key_method, pass_key)
 
+    async def set_database_password(self, password: str):
+        """
+        Set the password used to open new database connections.
+
+        Connections that are already open are not affected. Only PostgreSQL
+        stores support this. Other stores raise an `AskarError` with code
+        `UNSUPPORTED`.
+        """
+        await bindings.store_set_database_password(self._handle, password)
+
     async def copy_to(
         self,
         target_uri: str,

@@ -353,6 +353,14 @@ mod sqlite {
                 .expect_err("Expected provision failure");
         });
     }
+
+    #[test]
+    fn set_database_password_unsupported() {
+        with_sqlite_in_memory(|db| async move {
+            let err = db.set_database_password("password").unwrap_err();
+            assert_eq!(err.kind(), askar_storage::ErrorKind::Unsupported);
+        });
+    }
 }
 
 #[cfg(feature = "pg_test")]

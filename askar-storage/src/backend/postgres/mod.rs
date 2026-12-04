@@ -300,6 +300,17 @@ impl Backend for PostgresBackend {
         })
     }
 
+    fn set_database_password(&self, password: &str) -> Result<(), Error> {
+        let options = self
+            .conn_pool
+            .connect_options()
+            .as_ref()
+            .clone()
+            .password(password);
+        self.conn_pool.set_connect_options(options);
+        Ok(())
+    }
+
     fn scan(
         &self,
         profile: Option<String>,
