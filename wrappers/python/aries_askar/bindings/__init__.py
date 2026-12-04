@@ -197,6 +197,16 @@ async def store_set_default_profile(handle: StoreHandle, profile: str):
     )
 
 
+async def store_set_database_password(handle: StoreHandle, password: str):
+    """Set the password used to open new database connections."""
+    await invoke_async(
+        "askar_store_set_database_password",
+        (StoreHandle, FfiStr),
+        handle,
+        password,
+    )
+
+
 async def store_remove_profile(handle: StoreHandle, name: str) -> bool:
     """Remove an existing profile from a Store."""
     return (

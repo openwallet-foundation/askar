@@ -107,6 +107,11 @@ impl<B: Backend> Backend for WrapBackend<B> {
     }
 
     #[inline]
+    fn set_database_password(&self, password: &str) -> Result<(), Error> {
+        self.0.set_database_password(password)
+    }
+
+    #[inline]
     fn close(&self) -> BoxFuture<'_, Result<(), Error>> {
         self.0.close()
     }
@@ -191,6 +196,11 @@ impl Backend for AnyBackend {
                 "Cannot re-key a store with multiple references"
             )))),
         }
+    }
+
+    #[inline]
+    fn set_database_password(&self, password: &str) -> Result<(), Error> {
+        self.0.set_database_password(password)
     }
 
     #[inline]

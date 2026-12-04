@@ -84,6 +84,15 @@ pub trait Backend: Debug + Send + Sync {
         key: PassKey<'_>,
     ) -> BoxFuture<'_, Result<(), Error>>;
 
+    /// Set the password used to open new database connections.
+    /// Connections that are already open are not affected.
+    fn set_database_password(&self, _password: &str) -> Result<(), Error> {
+        Err(err_msg!(
+            Unsupported,
+            "Setting the database password is not supported by this backend"
+        ))
+    }
+
     /// Close the store instance
     fn close(&self) -> BoxFuture<'_, Result<(), Error>>;
 }
