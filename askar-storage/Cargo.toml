@@ -1,6 +1,6 @@
 [package]
 name = "askar-storage"
-version = "0.3.0-dev.1"
+version = "0.3.0-dev.2"
 authors = ["Hyperledger Aries Contributors <aries@lists.hyperledger.org>"]
 edition = "2021"
 description = "Askar secure storage support"
@@ -53,7 +53,7 @@ zeroize = "1.9"
 default-features = false
 features = ["alloc", "argon2", "chacha", "std_rng"]
 path = "../askar-crypto"
-version = "0.5.0-dev.1"
+version = "0.5.0-dev.2"
 
 [dependencies.sqlx]
 default-features = false
