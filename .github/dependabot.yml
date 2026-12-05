@@ -21,6 +21,9 @@ updates:
       day: "monday"
       time: "04:00"
       timezone: "Canada/Pacific"
+    groups:
+      all-python:
+        patterns: ["*"]
     ignore:
       - dependency-name: "*"
         update-types:
@@ -34,6 +37,9 @@ updates:
       day: "monday"
       time: "04:00"
       timezone: "Canada/Pacific"
+    groups:
+      all-cargo:
+        patterns: ["*"]
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
